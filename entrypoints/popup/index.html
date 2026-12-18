@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qnook</title>
+  </head>
+  <body>
+    <main class="popup">
+      <header class="brand">
+        <img src="/icon/48.png" alt="" width="32" height="32" />
+        <div>
+          <h1>Qnook</h1>
+          <p class="tag">A music-app layout for YouTube</p>
+        </div>
+      </header>
+
+      <label class="switch-row">
+        <span>
+          <strong>Qnook layout</strong>
+          <span class="hint" id="enabled-hint">On</span>
+        </span>
+        <input type="checkbox" id="enabled" role="switch" />
+      </label>
+
+      <fieldset>
+        <legend>Theme</legend>
+        <div class="themes" id="themes">
+          <!-- One card per theme. Filled by main.ts. -->
+        </div>
+        <label class="radio-row plain-row">
+          <input type="radio" name="skin" value="plain" />
+          <span>Plain YouTube<span class="hint">Turns every Qnook change off.</span></span>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Accent colour</legend>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent colour">
+          <!-- Theme default, presets and custom. Filled by main.ts. -->
+        </div>
+        <p class="hint" id="accent-name"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Video cards</legend>
+        <label class="radio-row">
+          <input type="radio" name="cardShape" value="square" />
+          <span>Square<span class="hint">Cropped like album covers, more per row.</span></span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="cardShape" value="wide" />
+          <span>Wide<span class="hint">YouTube's full thumbnail, nothing cropped.</span></span>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Side panel</legend>
+        <label class="radio-row">
+          <input type="radio" name="queuePanel" value="auto" />
+          <span>Show on wide windows</span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="queuePanel" value="hidden" />
+          <span>Only when I open it</span>
+        </label>
+      </fieldset>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <footer class="legal">
+        Independent open-source project. Not affiliated with, endorsed by or sponsored by Google, YouTube or
+        Spotify. All trademarks belong to their owners.
+        <span class="version" id="version"></span>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

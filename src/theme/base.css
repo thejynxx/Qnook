@@ -1,0 +1,67 @@
+/* Theme layer: maps YouTube's own colour variables onto Qnook tokens, so most of the
+   site recolours without touching its markup. Doubled attribute selectors outrank
+   YouTube's html[dark] and light-theme rules without !important. */
+
+html[data-qnook][data-qnook],
+html[data-qnook] [dark],
+html[data-qnook] ytd-app {
+  --yt-spec-base-background: var(--qn-bg);
+  --yt-spec-raised-background: var(--qn-panel);
+  --yt-spec-menu-background: var(--qn-raised);
+  --yt-spec-general-background-a: var(--qn-panel);
+  --yt-spec-general-background-b: var(--qn-panel);
+  --yt-spec-general-background-c: var(--qn-bg);
+  --yt-spec-brand-background-solid: var(--qn-bg);
+  --yt-spec-brand-background-primary: var(--qn-bg);
+  --yt-spec-brand-background-secondary: var(--qn-panel);
+  --yt-spec-additive-background: var(--qn-additive);
+  --yt-spec-badge-chip-background: var(--qn-raised);
+  --yt-spec-button-chip-background-hover: var(--qn-hover);
+  --yt-spec-10-percent-layer: var(--qn-line);
+  --yt-spec-outline: var(--qn-line);
+  --yt-spec-text-primary: var(--qn-text);
+  --yt-spec-text-primary-inverse: var(--qn-bg);
+  --yt-spec-text-secondary: var(--qn-text-2);
+  --yt-spec-icon-active-other: var(--qn-text);
+  --yt-spec-icon-inactive: var(--qn-text-2);
+  --yt-spec-call-to-action: var(--qn-accent-text);
+  --yt-spec-themed-blue: var(--qn-accent-text);
+  --yt-spec-wordmark-text: var(--qn-text);
+  --yt-spec-inverted-background: var(--qn-text);
+  color-scheme: var(--qn-scheme, dark);
+}
+
+html[data-qnook] {
+  background: var(--qn-bg);
+  scrollbar-color: var(--qn-hover) var(--qn-bg);
+}
+
+html[data-qnook] body {
+  background: var(--qn-bg) !important;
+}
+
+/* Figtree everywhere in YouTube's app, except inside the video player (captions keep YouTube's fonts). */
+html[data-qnook] ytd-app,
+html[data-qnook] ytd-app :not(#movie_player, #movie_player *) {
+  font-family: var(--qn-font) !important;
+}
+
+html[data-qnook] ytd-app :focus-visible {
+  outline: 2px solid var(--qn-focus);
+  outline-offset: 2px;
+}
+
+/* Progress bar accents inside YouTube's player. Controls themselves are untouched. */
+html[data-qnook] .ytp-play-progress,
+html[data-qnook] .ytp-swatch-background-color {
+  background: var(--qn-accent) !important;
+}
+
+/* Hide the shell in full screen and while YouTube shows its own full-screen modes. */
+html[data-qnook][data-qnook-fs] #qnook-shell {
+  display: none !important;
+}
+
+html:not([data-qnook]) #qnook-shell {
+  display: none !important;
+}

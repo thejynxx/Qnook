@@ -1,0 +1,38 @@
+{
+  "name": "qnook",
+  "version": "0.4.0",
+  "description": "Open-source Chrome extension that gives YouTube a music-app-style layout.",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "wxt prepare",
+    "check": "npm run typecheck && npm test && npm run build",
+    "test:e2e": "node tests/e2e/smoke.mjs",
+    "notices": "node scripts/notices.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/figtree": "5.3.1",
+    "lucide": "1.94.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "happy-dom": "21.0.4",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4",
+    "wxt": "0.21.5"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "contributors": [
+    "Jynxx (https://github.com/thejynxx)",
+    "Nandani (https://github.com/Nandani-9)"
+  ]
+}

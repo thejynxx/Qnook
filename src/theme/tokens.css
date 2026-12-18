@@ -1,0 +1,173 @@
+/* Design tokens. Components never use raw values: everything reads these custom
+   properties. Each theme version has its own block keyed by its id (see src/skins.ts); old blocks stay
+   so users can switch back from the popup. */
+
+/* Shared by every skin: type, spacing, sizes, motion. */
+html[data-qnook] {
+  --qn-font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --qn-text-xs: 11px;
+  --qn-text-sm: 13px;
+  --qn-text-md: 14px;
+  --qn-text-lg: 16px;
+  --qn-text-xl: 24px;
+
+  --qn-gap: 8px;
+  --qn-pad: 12px;
+  --qn-radius-sm: 4px;
+  --qn-radius: 8px;
+  --qn-radius-lg: 8px;
+  --qn-radius-pill: 999px;
+
+  --qn-bar-h: 72px;
+  --qn-panel-w: 340px;
+  --qn-top: 56px;
+
+  --qn-dur: 160ms;
+  --qn-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Grove 1: black frame, charcoal panels, green accent, white play button. */
+html[data-qnook][data-qnook-skin='grove-1'] {
+  --qn-scheme: dark;
+  --qn-bg: #000000;
+  --qn-panel: #121212;
+  --qn-raised: #1f1f1f;
+  --qn-hover: #2a2a2a;
+  --qn-line: #2a2a2a;
+  --qn-text: #ffffff;
+  --qn-text-2: #b3b3b3;
+  --qn-accent: #2edb7f;
+  --qn-accent-hover: #4fe695;
+  --qn-on-accent: #000000;
+  --qn-accent-text: #2edb7f;
+  --qn-focus: #ffffff;
+  --qn-play-bg: #ffffff;
+  --qn-play-fg: #000000;
+  --qn-chip-bg: #2a2a2a;
+  --qn-chip-on-bg: #ffffff;
+  --qn-chip-on-fg: #000000;
+  --qn-glow: rgb(46 219 127 / 0.16);
+  --qn-track: rgb(255 255 255 / 0.14);
+  --qn-track-buffered: rgb(255 255 255 / 0.32);
+  --qn-additive: rgb(255 255 255 / 0.06);
+  --qn-play-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000000' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+  --qn-play-icon-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+}
+
+/* Midnight 1: deep navy panels, sky-blue accent. */
+html[data-qnook][data-qnook-skin='midnight-1'] {
+  --qn-scheme: dark;
+  --qn-bg: #05070d;
+  --qn-panel: #0d1320;
+  --qn-raised: #162033;
+  --qn-hover: #1e2a42;
+  --qn-line: #25324b;
+  --qn-text: #eef2fb;
+  --qn-text-2: #a3aec4;
+  --qn-accent: #5b9dff;
+  --qn-accent-hover: #7db1ff;
+  --qn-on-accent: #000000;
+  --qn-accent-text: #5b9dff;
+  --qn-focus: #eef2fb;
+  --qn-play-bg: #5b9dff;
+  --qn-play-fg: #000000;
+  --qn-chip-bg: #162033;
+  --qn-chip-on-bg: #eef2fb;
+  --qn-chip-on-fg: #05070d;
+  --qn-glow: rgb(91 157 255 / 0.16);
+  --qn-track: rgb(255 255 255 / 0.14);
+  --qn-track-buffered: rgb(255 255 255 / 0.32);
+  --qn-additive: rgb(255 255 255 / 0.06);
+  --qn-play-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000000' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+  --qn-play-icon-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23eef2fb' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+}
+
+/* Velvet 1: dark plum panels, pink accent. */
+html[data-qnook][data-qnook-skin='velvet-1'] {
+  --qn-scheme: dark;
+  --qn-bg: #0b0608;
+  --qn-panel: #160d12;
+  --qn-raised: #21141b;
+  --qn-hover: #2c1b25;
+  --qn-line: #36222d;
+  --qn-text: #fbf0f4;
+  --qn-text-2: #c3aab6;
+  --qn-accent: #ff5c8a;
+  --qn-accent-hover: #ff7ea2;
+  --qn-on-accent: #000000;
+  --qn-accent-text: #ff5c8a;
+  --qn-focus: #fbf0f4;
+  --qn-play-bg: #ff5c8a;
+  --qn-play-fg: #000000;
+  --qn-chip-bg: #21141b;
+  --qn-chip-on-bg: #fbf0f4;
+  --qn-chip-on-fg: #0b0608;
+  --qn-glow: rgb(255 92 138 / 0.16);
+  --qn-track: rgb(255 255 255 / 0.14);
+  --qn-track-buffered: rgb(255 255 255 / 0.32);
+  --qn-additive: rgb(255 255 255 / 0.06);
+  --qn-play-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000000' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+  --qn-play-icon-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fbf0f4' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+}
+
+/* Dusk 1: the 0.1 look, warm near-black with an amber accent. */
+html[data-qnook][data-qnook-skin='dusk-1'] {
+  --qn-scheme: dark;
+  --qn-bg: #0a0a0c;
+  --qn-panel: #141417;
+  --qn-raised: #1d1d22;
+  --qn-hover: #27272d;
+  --qn-line: #2e2e35;
+  --qn-text: #f3efe7;
+  --qn-text-2: #aaa59b;
+  --qn-accent: #ffb454;
+  --qn-accent-hover: #ffc677;
+  --qn-on-accent: #000000;
+  --qn-accent-text: #ffb454;
+  --qn-focus: #ffb454;
+  --qn-play-bg: #ffb454;
+  --qn-play-fg: #000000;
+  --qn-chip-bg: #1d1d22;
+  --qn-chip-on-bg: #ffb454;
+  --qn-chip-on-fg: #000000;
+  --qn-glow: rgb(255 180 84 / 0.1);
+  --qn-track: rgb(255 255 255 / 0.14);
+  --qn-track-buffered: rgb(255 255 255 / 0.32);
+  --qn-additive: rgb(255 255 255 / 0.06);
+  --qn-play-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000000' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+  --qn-play-icon-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f3efe7' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+}
+
+/* Daylight 1: light grey frame, white panels, green accent, dark play button. */
+html[data-qnook][data-qnook-skin='daylight-1'] {
+  --qn-scheme: light;
+  --qn-bg: #e9e9ec;
+  --qn-panel: #ffffff;
+  --qn-raised: #f3f3f5;
+  --qn-hover: #e6e6ea;
+  --qn-line: #d9d9de;
+  --qn-text: #121212;
+  --qn-text-2: #5c5c66;
+  --qn-accent: #15803d;
+  --qn-accent-hover: #116a33;
+  --qn-on-accent: #ffffff;
+  --qn-accent-text: #15803d;
+  --qn-focus: #121212;
+  --qn-play-bg: #121212;
+  --qn-play-fg: #ffffff;
+  --qn-chip-bg: #e6e6ea;
+  --qn-chip-on-bg: #121212;
+  --qn-chip-on-fg: #ffffff;
+  --qn-glow: rgb(21 128 61 / 0.1);
+  --qn-track: rgb(0 0 0 / 0.12);
+  --qn-track-buffered: rgb(0 0 0 / 0.25);
+  --qn-additive: rgb(0 0 0 / 0.05);
+  --qn-play-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+  --qn-play-icon-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23121212' d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-qnook] {
+    --qn-dur: 0ms;
+  }
+}

@@ -1,0 +1,34 @@
+name: YouTube changed and something broke
+description: A part of Qnook stopped working after YouTube changed its site.
+labels: [youtube-change]
+body:
+  - type: input
+    id: feature
+    attributes:
+      label: What stopped working?
+      placeholder: e.g. the queue panel is empty on watch pages
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which page?
+      options: [Home, Watch, Search, Playlist, Channel, Every page, Other]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Qnook and Chrome versions
+      placeholder: Qnook 0.1.0, Chrome 140
+  - type: textarea
+    id: console
+    attributes:
+      label: Console messages starting with [Qnook]
+      description: Open DevTools (F12), Console tab, and copy any lines that start with [Qnook].
+      render: text
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else
+      description: A screenshot helps. Please blur names, avatars and account details.

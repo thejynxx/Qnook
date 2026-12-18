@@ -1,0 +1,153 @@
+/* Page layout layer: turns YouTube's frame into panels and makes room for the
+   player bar and the queue panel. Only spacing, backgrounds and corners change;
+   nothing is hidden, moved or re-parented. */
+
+/* Top bar */
+html[data-qnook] #masthead-container.ytd-app,
+html[data-qnook] ytd-masthead {
+  background: var(--qn-bg) !important;
+}
+
+html[data-qnook] ytd-masthead #background {
+  background: var(--qn-bg) !important;
+  opacity: 1 !important;
+}
+
+/* Library: YouTube's own guide, drawn as a rounded panel. */
+html[data-qnook] tp-yt-app-drawer#guide #contentContainer {
+  background: var(--qn-bg) !important;
+}
+
+/* Height from the viewport, not the drawer: the drawer's own height made the
+   panel run 892 px down a 900 px window, behind the player bar. */
+html[data-qnook] #guide-inner-content {
+  background: var(--qn-panel);
+  border-radius: var(--qn-radius-lg);
+  margin: 0 var(--qn-gap) var(--qn-gap);
+  box-sizing: border-box;
+  /* A full-height panel, like the content panel beside it. */
+  height: calc(100vh - var(--ytd-masthead-height, 56px) - var(--qn-gap)) !important;
+  overflow-y: auto;
+}
+
+html[data-qnook][data-qnook-bar='on'] #guide-inner-content {
+  height: calc(100vh - var(--ytd-masthead-height, 56px) - var(--qn-bar-h) - var(--qn-gap)) !important;
+}
+
+html[data-qnook] ytd-guide-entry-renderer tp-yt-paper-item,
+html[data-qnook] ytd-guide-entry-renderer a {
+  border-radius: var(--qn-radius);
+}
+
+html[data-qnook] ytd-guide-entry-renderer[active] tp-yt-paper-item {
+  background: var(--qn-raised) !important;
+}
+
+html[data-qnook] ytd-guide-entry-renderer[active] yt-icon,
+html[data-qnook] ytd-guide-entry-renderer[active] .title {
+  color: var(--qn-accent-text) !important;
+  fill: var(--qn-accent-text) !important;
+}
+
+html[data-qnook] ytd-guide-section-renderer #guide-section-title {
+  font-size: var(--qn-text-sm) !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--qn-text-2) !important;
+}
+
+/* Narrow sidebar (icons only): the same rounded panel. */
+html[data-qnook] ytd-mini-guide-renderer {
+  background: var(--qn-panel) !important;
+  border-radius: var(--qn-radius-lg);
+  margin-left: var(--qn-gap);
+  width: calc(var(--ytd-mini-guide-width, 72px) - var(--qn-gap)) !important;
+  max-height: calc(100vh - var(--ytd-masthead-height, 56px) - var(--qn-gap));
+  box-sizing: border-box;
+  overflow: hidden auto;
+}
+
+html[data-qnook][data-qnook-bar='on'] ytd-mini-guide-renderer {
+  max-height: calc(100vh - var(--ytd-masthead-height, 56px) - var(--qn-bar-h) - var(--qn-gap));
+}
+
+html[data-qnook] ytd-mini-guide-entry-renderer {
+  border-radius: var(--qn-radius);
+  width: auto !important;
+}
+
+/* Page content: one rounded panel. */
+html[data-qnook]:not([data-qnook-fs]) ytd-page-manager#page-manager {
+  background: var(--qn-panel);
+  border-radius: var(--qn-radius-lg);
+  margin-right: var(--qn-gap);
+  margin-bottom: var(--qn-gap);
+  min-height: calc(100vh - var(--ytd-masthead-height, 56px) - var(--qn-gap));
+  /* A soft tint at the top of every page, fading into the panel colour. */
+  background-image: linear-gradient(180deg, var(--qn-glow) 0, transparent 320px);
+  /* No overflow clipping: channel pages place their header and tabs with offsets
+     that reach outside this box, and clipping cut off their left side. */
+}
+
+html[data-qnook][data-qnook-bar='on']:not([data-qnook-fs]) ytd-app {
+  padding-bottom: var(--qn-bar-h);
+}
+
+html[data-qnook][data-qnook-bar='on']:not([data-qnook-fs]) ytd-page-manager#page-manager {
+  min-height: calc(100vh - var(--ytd-masthead-height, 56px) - var(--qn-bar-h) - var(--qn-gap));
+}
+
+/* Make room for the queue panel on the right. */
+html[data-qnook][data-qnook-panel='open']:not([data-qnook-fs]) ytd-page-manager#page-manager {
+  margin-right: calc(var(--qn-panel-w) + var(--qn-gap) * 2);
+}
+
+/* YouTube's miniplayer sits above the bar and beside the queue panel. */
+html[data-qnook][data-qnook-bar='on'] ytd-miniplayer {
+  bottom: calc(var(--qn-bar-h) + var(--qn-gap)) !important;
+}
+
+html[data-qnook][data-qnook-panel='open'] ytd-miniplayer {
+  right: calc(var(--qn-panel-w) + var(--qn-gap) * 3) !important;
+}
+
+/* Sticky chip bar on the home feed shares the panel colour. */
+html[data-qnook] ytd-feed-filter-chip-bar-renderer #chips-wrapper,
+html[data-qnook] ytd-feed-filter-chip-bar-renderer {
+  /* Same tint as the top of the page, so the sticky bar doesn't show as a box. */
+  background: linear-gradient(var(--qn-glow), var(--qn-glow)), var(--qn-panel) !important;
+}
+
+html[data-qnook] ytd-feed-filter-chip-bar-renderer #chips-wrapper {
+  background: transparent !important;
+}
+
+html[data-qnook] yt-chip-cloud-chip-renderer {
+  border-radius: var(--qn-radius-pill) !important;
+  --yt-spec-badge-chip-background: var(--qn-chip-bg);
+}
+
+html[data-qnook] yt-chip-cloud-chip-renderer[selected] {
+  --yt-spec-text-primary: var(--qn-chip-on-fg);
+  --yt-spec-text-primary-inverse: var(--qn-chip-on-fg);
+  --yt-spec-badge-chip-background: var(--qn-chip-on-bg);
+  background: var(--qn-chip-on-bg) !important;
+  color: var(--qn-chip-on-fg) !important;
+}
+
+/* UNVERIFIED: search box as a rounded pill, old and new search components. */
+html[data-qnook] :is(ytd-searchbox, yt-searchbox) :is(#container, .ytSearchboxComponentInputBox) {
+  background: var(--qn-raised) !important;
+  border-color: transparent !important;
+  border-radius: var(--qn-radius-pill) 0 0 var(--qn-radius-pill) !important;
+}
+
+html[data-qnook] :is(ytd-searchbox, yt-searchbox) :is(#search-icon-legacy, .ytSearchboxComponentSearchButton) {
+  background: var(--qn-raised) !important;
+  border-color: transparent !important;
+  border-radius: 0 var(--qn-radius-pill) var(--qn-radius-pill) 0 !important;
+}
+
+html[data-qnook] :is(ytd-searchbox, yt-searchbox):hover :is(#container, .ytSearchboxComponentInputBox, #search-icon-legacy, .ytSearchboxComponentSearchButton) {
+  background: var(--qn-hover) !important;
+}

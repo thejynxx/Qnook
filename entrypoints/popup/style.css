@@ -1,0 +1,355 @@
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+}
+
+:root {
+  --qn-bg: #000000;
+  --qn-panel: #121212;
+  --qn-raised: #1f1f1f;
+  --qn-line: #3e3e3e;
+  --qn-text: #ffffff;
+  --qn-text-2: #b3b3b3;
+  --qn-accent: #2edb7f;
+  --qn-on-accent: #000000;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 320px;
+  background: var(--qn-bg);
+  color: var(--qn-text);
+  font: 14px/1.4 'Figtree', system-ui, sans-serif;
+}
+
+.popup {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tag,
+.hint {
+  margin: 0;
+  color: var(--qn-text-2);
+  font-size: 12px;
+}
+
+.hint {
+  display: block;
+}
+
+.switch-row,
+fieldset {
+  background: var(--qn-panel);
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0;
+}
+
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--qn-text-2);
+}
+
+.radio-row {
+  clear: both;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 6px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.radio-row:hover {
+  background: var(--qn-raised);
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--qn-accent);
+  margin: 2px 0 0;
+}
+
+input[role='switch'] {
+  appearance: none;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--qn-line);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 160ms;
+}
+
+input[role='switch']::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--qn-text);
+  transition: transform 160ms;
+}
+
+input[role='switch']:checked {
+  background: var(--qn-accent);
+}
+
+input[role='switch']:checked::after {
+  transform: translateX(18px);
+  background: var(--qn-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--qn-text);
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1em;
+  margin: 0;
+  font-size: 12px;
+  color: var(--qn-text-2);
+}
+
+.legal {
+  font-size: 11px;
+  color: var(--qn-text-2);
+  line-height: 1.5;
+}
+
+.version {
+  display: block;
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Theme cards ---------- */
+
+body {
+  width: 340px;
+}
+
+.themes {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.theme-card {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.theme-card:hover {
+  background: var(--qn-raised);
+}
+
+.theme-card input,
+.swatch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preview {
+  position: relative;
+  display: block;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--p-bg);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  overflow: hidden;
+}
+
+.p-side,
+.p-main {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  border-radius: 4px;
+  background: var(--p-panel);
+}
+
+.p-side {
+  left: 5px;
+  width: 22%;
+}
+
+.p-main {
+  left: calc(22% + 10px);
+  right: 5px;
+  background: linear-gradient(180deg, var(--p-raised), var(--p-panel));
+}
+
+.p-dot {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--p-accent);
+}
+
+.theme-name {
+  font-size: 12px;
+  text-align: center;
+}
+
+.theme-card:has(input:checked) .preview {
+  box-shadow:
+    0 0 0 2px var(--qn-bg),
+    0 0 0 4px var(--qn-accent);
+}
+
+.theme-card:has(input:checked) .theme-name {
+  font-weight: 700;
+}
+
+.theme-card:has(input:focus-visible) .preview,
+.swatch:has(input:focus-visible) .dot,
+.swatch:has(input:focus-visible) .picker {
+  outline: 2px solid var(--qn-text);
+  outline-offset: 3px;
+}
+
+.plain-row {
+  margin-top: 4px;
+}
+
+/* ---------- Accent swatches ---------- */
+
+.swatches {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  padding: 4px 2px 6px;
+}
+
+.swatch {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.dot,
+.picker {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  transition: transform 120ms;
+}
+
+.swatch:hover .dot,
+.swatch:hover .picker {
+  transform: scale(1.1);
+}
+
+.swatch:has(input:checked) .dot,
+.swatch:has(input:checked) .picker {
+  box-shadow:
+    0 0 0 2px var(--qn-panel),
+    0 0 0 4px var(--qn-text);
+}
+
+/* Tick on the chosen swatch, in black or white to suit its colour. */
+.swatch:has(input:checked) .dot::after {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 5px;
+  margin: 7px auto 0;
+  border-left: 2px solid var(--on);
+  border-bottom: 2px solid var(--on);
+  transform: rotate(-45deg);
+}
+
+.theme-default .dot {
+  background: conic-gradient(var(--c) 0 50%, var(--qn-raised) 50% 100%);
+}
+
+.picker {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: conic-gradient(#ff5c8a, #ffb454, #f5d547, #2edb7f, #2dd4bf, #5b9dff, #a78bfa, #ff5c8a);
+}
+
+.picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.picker::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.swatch.custom:has(input:checked) .picker::-webkit-color-swatch {
+  opacity: 1;
+}

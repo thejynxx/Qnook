@@ -1,0 +1,250 @@
+/* Per-page styles. Each block is scoped by data-qnook-page, so a page type that
+   breaks can be fixed or switched off on its own. Hover states change colour only,
+   never size, so nothing shifts while scrolling. */
+
+/* ---------- Shared: thumbnails and the hover play button ---------- */
+
+html[data-qnook] ytd-thumbnail,
+html[data-qnook] ytd-thumbnail img,
+html[data-qnook] yt-thumbnail-view-model,
+html[data-qnook] yt-thumbnail-view-model img {
+  border-radius: var(--qn-radius-sm) !important;
+}
+
+/* The round play button that slides up in the corner of a card's picture on hover.
+   Drawn as a pseudo-element, so no markup is added and clicks still reach YouTube's link. */
+html[data-qnook] :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer)
+  :is(ytd-thumbnail, yt-thumbnail-view-model),
+html[data-qnook] ytd-playlist-video-renderer a#thumbnail {
+  position: relative;
+}
+
+html[data-qnook] :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer)
+  :is(ytd-thumbnail, yt-thumbnail-view-model)::after,
+html[data-qnook] ytd-playlist-video-renderer a#thumbnail::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--qn-radius-pill);
+  background: var(--qn-accent) var(--qn-play-icon) 55% 50% / 22px no-repeat;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.4);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--qn-dur) var(--qn-ease),
+    transform var(--qn-dur) var(--qn-ease);
+  pointer-events: none;
+  z-index: 5;
+}
+
+html[data-qnook] ytd-playlist-video-renderer a#thumbnail::after {
+  right: 6px;
+  bottom: 6px;
+  width: 32px;
+  height: 32px;
+  background-size: 16px;
+}
+
+html[data-qnook] :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer):is(:hover, :focus-within)
+  :is(ytd-thumbnail, yt-thumbnail-view-model)::after,
+html[data-qnook] ytd-playlist-video-renderer:is(:hover, :focus-within) a#thumbnail::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Home: cards with a hover surface ---------- */
+
+html[data-qnook] ytd-rich-item-renderer {
+  box-sizing: border-box;
+  padding: var(--qn-pad);
+  border-radius: var(--qn-radius);
+  transition: background-color var(--qn-dur) var(--qn-ease);
+}
+
+html[data-qnook] ytd-rich-item-renderer:is(:hover, :focus-within) {
+  background-color: var(--qn-raised);
+}
+
+html[data-qnook] ytd-rich-shelf-renderer #title,
+html[data-qnook] ytd-rich-section-renderer #title {
+  font-size: var(--qn-text-xl) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Square cards (card shape setting) ----------
+   Thumbnails are cropped to squares like album covers, and more cards fit in a row.
+   UNVERIFIED: YouTube's lockup class names and whether its grid reflows when the
+   per-row count changes. Shorts keep their own tall shape. */
+
+html[data-qnook][data-qnook-cards='square'] ytd-rich-grid-renderer {
+  container: qn-grid / inline-size;
+}
+
+html[data-qnook][data-qnook-cards='square'] ytd-rich-grid-renderer #contents {
+  --ytd-rich-grid-items-per-row: 3 !important;
+  --ytd-rich-grid-item-min-width: 0px !important;
+  --ytd-rich-grid-item-max-width: 100% !important;
+}
+
+@container qn-grid (min-width: 760px) {
+  html[data-qnook][data-qnook-cards='square'] ytd-rich-grid-renderer #contents {
+    --ytd-rich-grid-items-per-row: 4 !important;
+  }
+}
+
+@container qn-grid (min-width: 1000px) {
+  html[data-qnook][data-qnook-cards='square'] ytd-rich-grid-renderer #contents {
+    --ytd-rich-grid-items-per-row: 5 !important;
+  }
+}
+
+@container qn-grid (min-width: 1250px) {
+  html[data-qnook][data-qnook-cards='square'] ytd-rich-grid-renderer #contents {
+    --ytd-rich-grid-items-per-row: 6 !important;
+  }
+}
+
+@container qn-grid (min-width: 1500px) {
+  html[data-qnook][data-qnook-cards='square'] ytd-rich-grid-renderer #contents {
+    --ytd-rich-grid-items-per-row: 7 !important;
+  }
+}
+
+html[data-qnook][data-qnook-cards='square'] ytd-rich-item-renderer:not([is-slim-media]) :is(yt-thumbnail-view-model, ytd-thumbnail) {
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+  height: auto !important;
+  padding-top: 0 !important;
+  overflow: hidden;
+}
+
+html[data-qnook][data-qnook-cards='square'] ytd-rich-item-renderer:not([is-slim-media])
+  :is(yt-thumbnail-view-model, ytd-thumbnail)
+  :is(.yt-thumbnail-view-model__image, a#thumbnail, yt-image, img) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+}
+
+/* Square cards read like album tiles: no channel avatar, bold two-line title. */
+html[data-qnook][data-qnook-cards='square'] ytd-rich-item-renderer
+  :is(#avatar-container, #avatar-link, yt-decorated-avatar-view-model, .yt-lockup-metadata-view-model__avatar) {
+  display: none !important;
+}
+
+html[data-qnook][data-qnook-cards='square'] ytd-rich-item-renderer :is(#video-title, .yt-lockup-metadata-view-model__title) {
+  font-size: var(--qn-text-lg) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+html[data-qnook][data-qnook-cards='square'] ytd-rich-item-renderer
+  :is(#metadata-line, ytd-channel-name, .yt-content-metadata-view-model__metadata-text) {
+  font-size: var(--qn-text-sm) !important;
+}
+
+/* ---------- Search: list rows ---------- */
+
+html[data-qnook][data-qnook-page='search']
+  :is(ytd-video-renderer, ytd-playlist-renderer, ytd-channel-renderer, ytd-radio-renderer) {
+  border-radius: var(--qn-radius);
+  padding: var(--qn-gap);
+  transition: background-color var(--qn-dur) var(--qn-ease);
+}
+
+html[data-qnook][data-qnook-page='search']
+  :is(ytd-video-renderer, ytd-playlist-renderer, ytd-channel-renderer, ytd-radio-renderer):is(:hover, :focus-within) {
+  background-color: var(--qn-raised);
+}
+
+/* ---------- Playlist: rows with a hover surface ----------
+   Some playlists have no row numbers on YouTube; those rows still get the round
+   play button on the thumbnail. Where YouTube shows a number, it turns into a play icon. */
+
+html[data-qnook][data-qnook-page='playlist'] ytd-playlist-video-renderer {
+  border-radius: var(--qn-radius);
+  transition: background-color var(--qn-dur) var(--qn-ease);
+}
+
+html[data-qnook][data-qnook-page='playlist'] ytd-playlist-video-renderer:is(:hover, :focus-within) {
+  background-color: var(--qn-raised);
+}
+
+html[data-qnook][data-qnook-page='playlist'] ytd-playlist-video-renderer #index {
+  color: var(--qn-text-2) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-qnook][data-qnook-page='playlist'] ytd-playlist-video-renderer:is(:hover, :focus-within) #index {
+  color: transparent !important;
+  background: var(--qn-play-icon-ink) center / 16px no-repeat;
+}
+
+/* ---------- Channel ----------
+   YouTube sizes the channel layout from the window width, so with the queue panel
+   open it was wider than the content panel and its left side ran under the sidebar
+   (report G3). UNVERIFIED: these containers are the ones that carry that width. */
+
+html[data-qnook][data-qnook-page='channel'] ytd-browse :is(ytd-two-column-browse-results-renderer, #page-header-container, #tabs-container, tp-yt-app-header, #contentContainer) {
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+html[data-qnook][data-qnook-page='channel'] ytd-browse ytd-two-column-browse-results-renderer {
+  width: auto !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+/* Rounded banner */
+
+html[data-qnook][data-qnook-page='channel'] :is(yt-image-banner-view-model, #banner) img {
+  border-radius: var(--qn-radius-lg) !important;
+}
+
+/* ---------- Watch: details and up next as panels ---------- */
+
+html[data-qnook][data-qnook-page='watch'] ytd-watch-flexy:not([fullscreen]) #secondary.ytd-watch-flexy {
+  background: var(--qn-raised);
+  border-radius: var(--qn-radius-lg);
+  padding: var(--qn-pad) !important;
+  margin-top: var(--qn-pad);
+  height: fit-content;
+}
+
+html[data-qnook][data-qnook-page='watch'] ytd-watch-metadata #title h1 {
+  font-size: var(--qn-text-xl) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+html[data-qnook][data-qnook-page='watch'] ytd-text-inline-expander,
+html[data-qnook][data-qnook-page='watch'] #description.ytd-watch-metadata {
+  background: var(--qn-raised) !important;
+  border-radius: var(--qn-radius-lg) !important;
+}
+
+
+/* Qnook's side panel replaces YouTube's up-next column on watch pages while it is
+   open; close the panel and YouTube's column comes back. Live chat, an open
+   playlist, and open panels such as the transcript keep the column, with only the
+   up-next list hidden. UNVERIFIED: element names inside #secondary. */
+
+html[data-qnook][data-qnook-page='watch'][data-qnook-panel='open'] ytd-watch-flexy #secondary #related {
+  display: none !important;
+}
+
+html[data-qnook][data-qnook-page='watch'][data-qnook-watch='video'][data-qnook-panel='open']
+  ytd-watch-flexy:not([fullscreen])
+  #secondary:not(:has(ytd-live-chat-frame, ytd-engagement-panel-section-list-renderer[visibility='ENGAGEMENT_PANEL_VISIBILITY_EXPANDED'])) {
+  display: none !important;
+}
