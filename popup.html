@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qnook</title>
+    <script type="module" crossorigin src="/chunks/popup-D1WU8Kw8.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/popup-CxD5-890.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="brand">
+        <img src="/icon/48.png" alt="" width="32" height="32">
+        <div>
+          <h1>Qnook</h1>
+          <p class="tag">A music-app layout for YouTube</p>
+        </div>
+      </header>
+
+      <label class="switch-row">
+        <span>
+          <strong>Qnook layout</strong>
+          <span class="hint" id="enabled-hint">On</span>
+        </span>
+        <input type="checkbox" id="enabled" role="switch">
+      </label>
+
+      <fieldset id="skins">
+        <legend>Look</legend>
+        <!-- One radio per skin, plus plain YouTube. Filled by main.ts. -->
+      </fieldset>
+
+      <fieldset>
+        <legend>Queue panel</legend>
+        <label class="radio-row">
+          <input type="radio" name="queuePanel" value="auto">
+          <span>Show on wide windows</span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="queuePanel" value="hidden">
+          <span>Only when I open it</span>
+        </label>
+      </fieldset>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <footer class="legal">
+        Independent open-source project. Not affiliated with, endorsed by or sponsored by Google, YouTube or
+        Spotify. All trademarks belong to their owners.
+        <span class="version" id="version"></span>
+      </footer>
+    </main>
+  </body>
+</html>
