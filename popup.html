@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Qnook</title>
-    <script type="module" crossorigin src="/chunks/popup-Bvf1RvqX.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/popup-BG5hwXHD.css">
+    <script type="module" crossorigin src="/chunks/popup-DIVrzHoY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/popup-B1uyasx3.css">
   </head>
   <body>
     <main class="popup">
@@ -25,9 +25,23 @@
         <input type="checkbox" id="enabled" role="switch">
       </label>
 
-      <fieldset id="skins">
-        <legend>Look</legend>
-        <!-- One radio per skin, plus plain YouTube. Filled by main.ts. -->
+      <fieldset>
+        <legend>Theme</legend>
+        <div class="themes" id="themes">
+          <!-- One card per theme. Filled by main.ts. -->
+        </div>
+        <label class="radio-row plain-row">
+          <input type="radio" name="skin" value="plain">
+          <span>Plain YouTube<span class="hint">Turns every Qnook change off.</span></span>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Accent colour</legend>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent colour">
+          <!-- Theme default, presets and custom. Filled by main.ts. -->
+        </div>
+        <p class="hint" id="accent-name"></p>
       </fieldset>
 
       <fieldset>
